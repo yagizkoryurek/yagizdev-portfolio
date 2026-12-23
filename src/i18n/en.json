@@ -79,7 +79,7 @@
   "certIntro": "Microsoft Learn module badges. They mark completed modules, not certification exams.",
   "certDate": "July 10, 2026",
   "viewCredential": "View credential",
-  "contactText": "Open to collaborations, game jams or talking about games. The best way to reach me is through GitHub.",
+  "contactText": "Open to collaborations, game jams or talking about games. You can reach me by email or on GitHub.",
   "copyright": "© 2026 Yağız Koryürek — v0.2.0, still shipping.",
   "menuClose": "Close menu",
   "filterCount": "{shown} / {total} shown",
@@ -123,5 +123,6 @@
   "gnRule2T": "Hard rows never come in pairs",
   "gnRule2": "After a row that needs two tiles, the next one needs fewer.",
   "gnRule3T": "The start is gentle",
-  "gnRule3": "The first ten rows need one tile at most."
+  "gnRule3": "The first ten rows need one tile at most.",
+  "emailLabel": "Email"
 }

@@ -79,7 +79,7 @@
   "certIntro": "Microsoft Learn modül rozetleri. Tamamlanan modülleri gösterir; sertifika sınavı değildir.",
   "certDate": "10 Temmuz 2026",
   "viewCredential": "Belgeyi görüntüle",
-  "contactText": "İş birliklerine, game jam’lere ve oyun sohbetine açığım. Bana ulaşmanın en iyi yolu GitHub.",
+  "contactText": "İş birliklerine, game jam’lere ve oyun sohbetine açığım. Bana e-postayla ya da GitHub üzerinden ulaşabilirsin.",
   "copyright": "© 2026 Yağız Koryürek — v0.2.0, geliştirmeye devam.",
   "menuClose": "Menüyü kapat",
   "filterCount": "{shown} / {total} gösteriliyor",
@@ -123,5 +123,6 @@
   "gnRule2T": "Zor satırlar art arda gelmiyor",
   "gnRule2": "İki kare isteyen bir satırdan sonraki satır daha azını istiyor.",
   "gnRule3T": "Başlangıç yumuşak",
-  "gnRule3": "İlk on satır en fazla bir kare istiyor."
+  "gnRule3": "İlk on satır en fazla bir kare istiyor.",
+  "emailLabel": "E-posta"
 }
