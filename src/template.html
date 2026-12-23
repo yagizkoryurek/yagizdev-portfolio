@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{pageTitle}}</title>
+<meta name="description" content="{{pageDescription}}">
+
+<link rel="canonical" href="{{pageUrl}}">
+<link rel="alternate" hreflang="en" href="{{siteUrl}}">
+<link rel="alternate" hreflang="tr" href="{{siteUrl}}tr/">
+<link rel="alternate" hreflang="x-default" href="{{siteUrl}}">
+<meta name="theme-color" content="#0b0c14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ogLocale}}">
+<meta property="og:locale:alternate" content="{{ogLocaleOther}}">
+<meta property="og:title" content="{{pageTitle}}">
+<meta property="og:description" content="{{pageDescription}}">
+<meta property="og:url" content="{{pageUrl}}">
+<meta property="og:image" content="{{siteUrl}}{{ogImage}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{pageTitle}}">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Yağız Koryürek","url":"{{siteUrl}}","sameAs":["https://github.com/yagizkoryurek","https://youtube.com/@yagizkoryurek"]}
+</script>
+
+<script>var d=document.documentElement;d.classList.add('js');addEventListener('load',function(){if(!d.classList.contains('ready'))d.classList.remove('js')});</script>
+<script src="/script.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">{{skip}}</a>
+
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">YAĞIZ<span>.</span></a>
+    <nav class="nav-links" aria-label="{{navPrimary}}">
+      <a href="#about" data-nav>{{navAbout}}</a>
+      <a href="#skills" data-nav>{{navSkills}}</a>
+      <a href="#journey" data-nav>{{navJourney}}</a>
+      <a href="#projects" data-nav>{{navProjects}}</a>
+      <a href="#certificates" data-nav>{{navCerts}}</a>
+      <a href="#contact" data-nav>{{navContact}}</a>
+    </nav>
+    <div class="nav-actions">
+    <a href="#contact" class="nav-cta">{{sayHi}}</a>
+    <a class="lang-switch" href="{{otherPath}}" hreflang="{{otherLang}}" lang="{{otherLang}}" aria-label="{{switchLabel}}">{{switchText}}</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="{{menuOpen}}" data-label-open="{{menuOpen}}" data-label-close="{{menuClose}}" aria-expanded="false" aria-controls="mobilePanel">
+      <span></span><span></span><span></span>
+    </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-panel" id="mobilePanel" aria-label="{{navMobile}}">
+  <a href="#about" data-nav>{{navAbout}}</a>
+  <a href="#skills" data-nav>{{navSkills}}</a>
+  <a href="#journey" data-nav>{{navJourney}}</a>
+  <a href="#projects" data-nav>{{navProjects}}</a>
+  <a href="#certificates" data-nav>{{navCerts}}</a>
+  <a href="#contact" data-nav>{{navContact}}</a>
+</nav>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-frame" aria-hidden="true">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+    </div>
+    <div class="hud" aria-hidden="true">
+      <span>VIEWPORT // LEVEL_01</span>
+      <span class="hud-line" id="hudCoords">X 0.000 · Y 0.000</span>
+      <span>BUILD v0.2.0</span>
+    </div>
+
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow reveal is-in">hello_world.py</p>
+      <h1 class="reveal is-in reveal-delay-1">Yağız<br>Koryürek</h1>
+      <p class="hero-title reveal is-in reveal-delay-2">
+        <span>{{roleGame}}</span><span class="dot">·</span>
+        <span>{{rolePython}}</span><span class="dot">·</span>
+        <span>{{roleStudent}}</span>
+      </p>
+      <p class="hero-tagline reveal is-in reveal-delay-3">{{heroTagline}}</p>
+      <div class="hero-actions reveal is-in reveal-delay-3">
+        <a href="#projects" class="btn btn-primary" data-nav>
+          {{viewProjects}}
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost" data-nav>
+          {{getInTouch}}
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span>{{scroll}}</span>
+      <span class="line"></span>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># about_me</p>
+        <h2>{{aboutTitle}}</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-bio reveal">
+          <p>{{aboutP1}}</p>
+          <p>{{aboutP2}}</p>
+
+          <ul class="meta-list">
+            <li><span>{{metaRole}}</span><span>{{metaRoleValue}}</span></li>
+            <li><span>{{metaFocus}}</span><span>{{gameDev}}</span></li>
+            <li><span>{{metaStack}}</span><span>Python · Pygame</span></li>
+            <li><span>{{metaBased}}</span><span>{{country}}</span></li>
+            <li><span>{{status}}</span><span>{{metaStatusValue}}</span></li>
+          </ul>
+
+          <div class="toolkit">
+            <p class="toolkit-label">{{exploring}}</p>
+            <div class="pill-row">
+              <span class="pill">{{gameDesign}}</span>
+              <span class="pill">{{uiux}}</span>
+              <span class="pill">{{ai}}</span>
+              <span class="pill">{{softEng}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-panel reveal reveal-delay-2">
+          <div class="hud-panel-head">
+            <span># snapshot.py</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+
+          <div class="skill-row" style="--level:92%">
+            <div class="skill-row-top"><span class="skill-name">Python</span><span class="skill-level">{{levelAdvanced}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:85%">
+            <div class="skill-row-top"><span class="skill-name">Pygame</span><span class="skill-level">{{levelAdvanced}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:65%">
+            <div class="skill-row-top"><span class="skill-name">C#</span><span class="skill-level">{{levelIntermediate}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+
+          <a href="#skills" class="about-link" data-nav>
+            {{fullMatrix}}
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </a>
+
+          <div class="hud-panel-footer">
+            <span class="status-dot">{{online}}</span>
+            <span>{{selfAssessed}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># skills.py</p>
+        <h2>{{skillsTitle}}</h2>
+        <p>{{skillsIntro}}</p>
+      </div>
+
+      <div class="skills-groups">
+
+        <div class="hud-panel reveal">
+          <div class="hud-panel-head">
+            <span>core_language</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="skill-row" style="--level:92%">
+            <div class="skill-row-top"><span class="skill-name">Python</span><span class="skill-level">{{levelAdvanced}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:65%">
+            <div class="skill-row-top"><span class="skill-name">C#</span><span class="skill-level">{{levelIntermediate}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:45%">
+            <div class="skill-row-top"><span class="skill-name">JavaScript</span><span class="skill-level">{{levelBasic}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-panel reveal reveal-delay-1">
+          <div class="hud-panel-head">
+            <span>game_development</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="skill-row" style="--level:85%">
+            <div class="skill-row-top"><span class="skill-name">Pygame</span><span class="skill-level">{{levelAdvanced}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:60%">
+            <div class="skill-row-top"><span class="skill-name">{{gameDesign}}</span><span class="skill-level">{{levelIntermediate}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:55%">
+            <div class="skill-row-top"><span class="skill-name">{{gameArch}}</span><span class="skill-level">{{levelIntermediate}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-panel reveal reveal-delay-2">
+          <div class="hud-panel-head">
+            <span>tools_&amp;_workflow</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="skill-row" style="--level:70%">
+            <div class="skill-row-top"><span class="skill-name">Git / GitHub</span><span class="skill-level">{{levelIntermediate}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:58%">
+            <div class="skill-row-top"><span class="skill-name">{{tkinter}}</span><span class="skill-level">{{levelIntermediate}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:50%">
+            <div class="skill-row-top"><span class="skill-name">{{dataViz}}</span><span class="skill-level">{{levelIntermediate}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-panel reveal reveal-delay-3">
+          <div class="hud-panel-head">
+            <span>currently_learning</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="skill-row" style="--level:55%">
+            <div class="skill-row-top"><span class="skill-name">{{uiuxSpaced}}</span><span class="skill-level">{{levelIntermediate}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:35%">
+            <div class="skill-row-top"><span class="skill-name">{{aiml}}</span><span class="skill-level">{{levelLearning}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-row" style="--level:20%">
+            <div class="skill-row-top"><span class="skill-name">{{shader}}</span><span class="skill-level">{{levelExploring}}</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY / BUILD LOG ============ -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># changelog</p>
+        <h2>{{journeyTitle}}</h2>
+        <p>{{journeyIntro}}</p>
+      </div>
+
+      <div class="journey-log reveal" id="journeyLog">
+        <div class="journey-fill" id="journeyFill"></div>
+
+        <div class="journey-entry">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v1.0</span>
+            <span class="journey-status">{{may}}</span>
+          </div>
+          <h3>{{j1Title}}</h3>
+          <p>{{j1Text}}</p>
+          <div class="chip-row">
+              <span class="chip">Python</span>
+              <span class="chip">Pygame</span>
+              <span class="chip">{{chipCoreLoop}}</span>
+          </div>
+        </div>
+
+        <div class="journey-entry">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v2.1</span>
+            <span class="journey-status">{{june}}</span>
+          </div>
+          <h3>{{j2Title}}</h3>
+          <p>{{j2Text}}</p>
+          <div class="chip-row">
+              <span class="chip">{{bossFights}}</span>
+              <span class="chip">{{chipCharacters}}</span>
+              <span class="chip">{{chipMenus}}</span>
+          </div>
+        </div>
+
+        <div class="journey-entry">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v2.3</span>
+            <span class="journey-status">{{june}}</span>
+          </div>
+          <h3>{{j3Title}}</h3>
+          <p>{{j3Text}}</p>
+          <div class="chip-row">
+              <span class="chip">{{campaignMode}}</span>
+              <span class="chip">{{chip30}}</span>
+          </div>
+        </div>
+
+        <div class="journey-entry">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v2.4</span>
+            <span class="journey-status">{{july}}</span>
+          </div>
+          <h3>{{j4Title}}</h3>
+          <p>{{j4Text}}</p>
+          <div class="chip-row">
+              <span class="chip">{{chipEffects}}</span>
+              <span class="chip">{{chipElite}}</span>
+              <span class="chip">{{chipQuests}}</span>
+              <span class="chip">{{achievements}}</span>
+          </div>
+        </div>
+
+        <div class="journey-entry is-current">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v2.6.1</span>
+            <span class="journey-status">{{octLatest}}</span>
+          </div>
+          <h3>{{j5Title}}</h3>
+          <p>{{j5Text}}</p>
+          <div class="chip-row">
+              <span class="chip">HUD</span>
+              <span class="chip">{{chipAudio}}</span>
+              <span class="chip">{{chipLocalization}}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># projects</p>
+        <h2>{{projectsTitle}}</h2>
+        <p>{{projectsIntro}}</p>
+      </div>
+
+      <div class="filter-bar reveal" id="filterBar" role="group" aria-label="{{filterLabel}}">
+        <button class="filter-btn is-active" data-filter="all" type="button" aria-pressed="true">{{filterAll}}</button>
+        <button class="filter-btn" data-filter="game" type="button" aria-pressed="false">{{filterGame}}</button>
+        <button class="filter-btn" data-filter="productivity" type="button" aria-pressed="false">{{filterProductivity}}</button>
+        <span class="filter-count" id="filterCount" aria-live="polite" data-template="{{filterCount}}">{{filterCountInitial}}</span>
+      </div>
+
+      <!-- To add a project, copy one <article> block below. -->
+      <div class="project-grid" id="projectGrid">
+<article class="card-featured reveal" data-category="game">
+<div class="card-featured-visual">
+<div class="media-inner">
+<svg aria-hidden="true" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="swarmGlow" cx="50%" cy="50%" r="60%">
+<stop offset="0%" stop-color="#ffb454" stop-opacity="0.9"/>
+<stop offset="100%" stop-color="#ffb454" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<circle cx="300" cy="250" r="130" fill="url(#swarmGlow)" opacity="0.35"/>
+<circle cx="300" cy="250" r="9" fill="#ffe1b0"/>
+<g id="swarmDots" fill="#5eead4" opacity="0.85">
+</g>
+<g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+<circle cx="300" cy="250" r="70" fill="none"/>
+<circle cx="300" cy="250" r="130" fill="none"/>
+<circle cx="300" cy="250" r="190" fill="none"/>
+</g>
+</svg>
+<img class="project-media-img" src="/gameplay-1920.webp" srcset="/gameplay-960.webp 960w, /gameplay-1920.webp 1920w, /gameplay-2560.webp 2560w" sizes="(min-width: 781px) 1280px, 520px" width="2560" height="1600" alt="{{vsAlt}}" loading="lazy" decoding="async">
+</div>
+</div>
+<div class="card-featured-body">
+<span class="card-tag">{{featured}}</span>
+<h3>Vampire Survivors Clone</h3>
+<p class="card-kicker">{{vsKicker}}</p>
+<div class="meta-row">
+<span class="meta-badge">
+<span class="meta-badge-label">{{version}}</span>
+<span class="meta-badge-value">v2.6.1</span>
+</span>
+<span class="meta-badge">
+<span class="meta-badge-label">{{engine}}</span>
+<span class="meta-badge-value">Pygame</span>
+</span>
+<span class="meta-badge">
+<span class="meta-badge-label">{{downloads}}</span>
+<span class="meta-badge-value">Windows / macOS</span>
+</span>
+<span class="meta-badge is-active">
+<span class="meta-badge-label">{{status}}</span>
+<span class="meta-badge-value">{{activeDev}}</span>
+</span>
+</div>
+<p>{{vsText}}</p>
+<div class="chip-row">
+<span class="chip">Python</span>
+<span class="chip">Pygame</span>
+<span class="chip">{{campaignMode}}</span>
+<span class="chip">{{achievements}}</span>
+<span class="chip">{{bossFights}}</span>
+</div>
+<div class="highlight-grid">
+<div class="highlight-item">
+<span class="hi-icon" aria-hidden="true">⭐</span>
+<span>{{hiCharacters}}</span>
+</div>
+<div class="highlight-item">
+<span class="hi-icon" aria-hidden="true">🏆</span>
+<span>{{hiAchievements}}</span>
+</div>
+<div class="highlight-item">
+<span class="hi-icon" aria-hidden="true">👾</span>
+<span>{{hiBoss}}</span>
+</div>
+<div class="highlight-item">
+<span class="hi-icon" aria-hidden="true">🗺️</span>
+<span>{{hiLevels}}</span>
+</div>
+<div class="highlight-item">
+<span class="hi-icon" aria-hidden="true">📜</span>
+<span>{{hiQuests}}</span>
+</div>
+<div class="highlight-item">
+<span class="hi-icon" aria-hidden="true">🔊</span>
+<span>{{hiAudio}}</span>
+</div>
+</div>
+<div class="action-btns">
+<a class="action-btn is-primary" href="https://github.com/yagizkoryurek/Vampire_Survivors-clone/releases/latest" target="_blank" rel="noopener noreferrer">{{download}}</a>
+<a class="action-btn is-ghost" href="https://github.com/yagizkoryurek/Vampire_Survivors-clone" target="_blank" rel="noopener noreferrer">{{repo}}</a>
+<a class="action-btn is-ghost" href="https://youtube.com/@yagizkoryurek" target="_blank" rel="noopener noreferrer">{{watch}}</a>
+</div>
+</div>
+</article>
+<article class="card-project reveal" data-category="productivity">
+<div class="project-card-media">
+<img src="/nexona-1024.webp" srcset="/nexona-1024.webp 1024w, /nexona-2048.webp 2048w" sizes="(min-width: 981px) 1116px, 100vw" width="2048" height="1253" alt="{{nexonaAlt}}" loading="lazy" decoding="async">
+</div>
+<div class="card-project-top">
+<div class="cat-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 11l3 3L22 4"/>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+</svg>
+</div>
+<span class="status-pill status-active">{{active}}</span>
+</div>
+<h3>Nexona</h3>
+<p class="card-kicker">{{nexonaKicker}}</p>
+<p class="card-desc">{{nexonaText}}</p>
+<div class="chip-row">
+<span class="chip">Next.js 15</span>
+<span class="chip">React 19</span>
+<span class="chip">TypeScript</span>
+<span class="chip">Tailwind CSS</span>
+<span class="chip">Supabase</span>
+<span class="chip">Gemini</span>
+</div>
+<div class="project-actions">
+<a class="card-link" href="https://nexona-nine.vercel.app" target="_blank" rel="noopener noreferrer">{{liveApp}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</a>
+<a class="card-link" href="https://github.com/yagizkoryurek/nexona" target="_blank" rel="noopener noreferrer">{{viewGithub}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</a>
+</div>
+</article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATES ============ -->
+  <section id="certificates">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># certificates</p>
+        <h2>{{certTitle}}</h2>
+        <p>{{certIntro}}</p>
+      </div>
+
+      <div id="certGrid" class="reveal">
+        <!-- To add a certificate, copy one card below. -->
+<div class="cert-grid">
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/FE469QGX?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="6" cy="6" r="2.4"/>
+<circle cx="6" cy="18" r="2.4"/>
+<circle cx="18" cy="12" r="2.4"/>
+<path d="M6 8.4V15.6M8.2 7.2l7.6 3.6M8.2 16.8l7.6-3.6"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h3 lang="en">Introduction to GitHub Actions</h3>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/QL6XUWUE?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z"/>
+<path d="M19 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h3 lang="en">Building applications with GitHub Copilot agent mode</h3>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/XPKCDXDY?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h3 lang="en">Using GitHub Copilot with Python</h3>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/9AZD2TSU?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.3 8.3 0 0 1-3.8-.9L3 21l1.9-5.7a8.3 8.3 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.5 3a8.4 8.4 0 0 1 8.5 8.5z"/>
+<circle cx="9" cy="12" r="1" fill="currentColor" stroke="none"/>
+<circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h3 lang="en">Introduction to GitHub Copilot</h3>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/ZJS8SZP2?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2.5l7.5 3.5v5.3c0 5-3.2 8.7-7.5 10.2-4.3-1.5-7.5-5.2-7.5-10.2V6l7.5-3.5z"/>
+<path d="M9 12l2 2 4-4"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h3 lang="en">Responsible AI with GitHub Copilot</h3>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/8VQ5QKLW?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="5" r="2.1"/>
+<circle cx="5" cy="19" r="2.1"/>
+<circle cx="19" cy="19" r="2.1"/>
+<path d="M12 7.1v3.4M12 10.5L6.4 17M12 10.5L17.6 17"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h3 lang="en">Introduction to GitHub</h3>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/P69RCWU4?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="6" cy="6" r="2.1"/>
+<circle cx="6" cy="18" r="2.1"/>
+<circle cx="18" cy="12" r="2.1"/>
+<path d="M6 8.1V15.9M6 12h6a4 4 0 0 0 4-4"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h3 lang="en">Introduction to Git</h3>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># contact</p>
+        <h2>{{contactTitle}}</h2>
+        <p style="margin-left:auto;margin-right:auto;">{{contactText}}</p>
+      </div>
+
+      <a href="mailto:koryurekyagiz@gmail.com" class="contact-email reveal reveal-delay-1">
+        koryurekyagiz@gmail.com
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+      </a>
+
+      <div class="contact-buttons reveal reveal-delay-2">
+        <a href="https://github.com/yagizkoryurek" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.73.8 1.17 1.83 1.17 3.09 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a href="mailto:koryurekyagiz@gmail.com" class="social-btn">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4V4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          {{email}}
+        </a>
+        <span class="social-btn is-disabled" aria-disabled="true" title="{{soon}}">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.33V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          {{linkedinSoon}}
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p class="footer-print"><span class="s1">print(</span>{{footerThanks}}<span class="s1">)</span></p>
+    <p class="footer-copy">{{copyright}}</p>
+  </div>
+</footer>
+
+</body>
+</html>

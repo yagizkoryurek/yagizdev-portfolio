@@ -23,7 +23,7 @@
     mobilePanel.classList.toggle('is-open', open);
     navToggle.classList.toggle('is-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    navToggle.setAttribute('aria-label', navToggle.getAttribute(open ? 'data-label-close' : 'data-label-open'));
     document.body.style.overflow = open ? 'hidden' : '';
     behindMenu.forEach(function(el){ el.inert = open; });
     if(open) mobilePanel.querySelector('a').focus({ preventScroll:true });
@@ -76,7 +76,8 @@
         card.classList.toggle('is-filtered-out', !match);
         if(match) visible++;
       });
-      filterCount.textContent = visible + ' / ' + cards.length + ' shown';
+      filterCount.textContent = filterCount.getAttribute('data-template')
+        .replace('{shown}', visible).replace('{total}', cards.length);
     });
   });
 
