@@ -53,7 +53,7 @@ for (const l of LANGS) {
     otherPath: l.other.path,
     switchText: l.other.text,
     switchLabel: l.other.label,
-    filterCountInitial: dict.filterCount.replace('{shown}', '2').replace('{total}', '2')
+    filterCountInitial: dict.filterCount.replace('{shown}', '5').replace('{total}', '5')
   };
   // Dictionary values are trusted HTML fragments written for this site; keep quotes out of attributes.
   const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {

@@ -75,13 +75,14 @@
         var match = wanted === 'all' || card.getAttribute('data-category') === wanted;
         card.classList.toggle('is-filtered-out', !match);
         if(match) visible++;
+        else card.querySelectorAll('video').forEach(function(v){ v.pause(); });
       });
       filterCount.textContent = filterCount.getAttribute('data-template')
         .replace('{shown}', visible).replace('{total}', cards.length);
     });
   });
 
-  /* ---------- ONE-TIME SCROLL EFFECTS: reveals, skill bars, journey line ---------- */
+  /* ---------- ONE-TIME SCROLL EFFECTS: reveals, journey line ---------- */
   function once(selector, className, threshold){
     var els = document.querySelectorAll(selector);
     if(!('IntersectionObserver' in window) || reduceMotion){
@@ -98,7 +99,6 @@
     els.forEach(function(el){ observer.observe(el); });
   }
   once('.reveal:not(.is-in)', 'is-in', 0.15);
-  once('.skill-row', 'is-filled', 0.4);
   once('.journey-log', 'is-drawn', 0.15);
 
   /* ---------- CURSOR RING: animates only while it is catching up ---------- */
@@ -235,43 +235,4 @@
     updateLoop();
     paint();
   });
-
-  /* ---------- FEATURED PROJECT: placeholder dots, image fallback, parallax ---------- */
-  var swarmGroup = document.getElementById('swarmDots');
-  if(swarmGroup){
-    var svgns = 'http://www.w3.org/2000/svg';
-    for(var k=0;k<26;k++){
-      var angle = (k/26) * Math.PI*2;
-      var radius = 60 + Math.random()*130;
-      var c = document.createElementNS(svgns,'circle');
-      c.setAttribute('cx', (300 + Math.cos(angle)*radius).toFixed(1));
-      c.setAttribute('cy', (250 + Math.sin(angle)*radius*0.85).toFixed(1));
-      c.setAttribute('r', (1.4 + Math.random()*2.4).toFixed(1));
-      c.setAttribute('opacity', (0.35 + Math.random()*0.5).toFixed(2));
-      swarmGroup.appendChild(c);
-    }
-  }
-
-  var featuredImg = document.querySelector('.project-media-img');
-  if(featuredImg){
-    var shown = function(){ featuredImg.classList.add('is-loaded'); };
-    if(featuredImg.complete && featuredImg.naturalWidth) shown();
-    featuredImg.addEventListener('load', shown);
-    featuredImg.addEventListener('error', function(){ featuredImg.remove(); });
-  }
-
-  var featuredVisual = document.querySelector('.card-featured-visual');
-  if(featuredVisual && fine){
-    var mediaInner = featuredVisual.querySelector('.media-inner');
-    featuredVisual.addEventListener('mousemove', function(e){
-      if(reduceMotion) return;
-      var r = featuredVisual.getBoundingClientRect();
-      mediaInner.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * 20).toFixed(1) + 'px');
-      mediaInner.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * 20).toFixed(1) + 'px');
-    }, { passive:true });
-    featuredVisual.addEventListener('mouseleave', function(){
-      mediaInner.style.setProperty('--px', '0px');
-      mediaInner.style.setProperty('--py', '0px');
-    });
-  }
 })();
