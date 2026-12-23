@@ -10,7 +10,7 @@ src/template.html      markup for both languages; text is written as {{key}}
 src/i18n/en.json       English text
 src/i18n/tr.json       Turkish text (same keys as en.json)
 src/styles.css         all styles
-src/script.js          web font switch-on, mobile menu, active link, project filter
+src/script.js          fonts, menu, filter, scroll reveals, cursor, magnetic buttons, hero canvas
 src/originals/         full-size source screenshots; not published
 public/                copied to the site as it is (images, video, icons)
 build.js               writes dist/, including robots.txt and sitemap.xml

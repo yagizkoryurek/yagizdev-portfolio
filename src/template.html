@@ -46,6 +46,10 @@
 
 <a href="#main" class="skip-link">{{skip}}</a>
 
+<div class="cursor-dot" aria-hidden="true" hidden></div>
+<div class="cursor-ring" aria-hidden="true" hidden></div>
+
+<!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#top" class="logo">YAĞIZ<span>.</span></a>
@@ -58,37 +62,60 @@
       <a href="#contact" data-nav>{{navContact}}</a>
     </nav>
     <div class="nav-actions">
-      <a class="lang-switch" href="{{otherPath}}" hreflang="{{otherLang}}" lang="{{otherLang}}" aria-label="{{switchLabel}}">{{switchText}}</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="{{menuOpen}}" data-label-open="{{menuOpen}}" data-label-close="{{menuClose}}" aria-expanded="false" aria-controls="mobilePanel">
-        <span></span><span></span><span></span>
-      </button>
+    <a href="#contact" class="nav-cta">{{sayHi}}</a>
+    <a class="lang-switch" href="{{otherPath}}" hreflang="{{otherLang}}" lang="{{otherLang}}" aria-label="{{switchLabel}}">{{switchText}}</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="{{menuOpen}}" data-label-open="{{menuOpen}}" data-label-close="{{menuClose}}" aria-expanded="false" aria-controls="mobilePanel">
+      <span></span><span></span><span></span>
+    </button>
     </div>
   </div>
 </header>
 
 <nav class="mobile-panel" id="mobilePanel" aria-label="{{navMobile}}">
-      <a href="#projects" data-nav>{{navProjects}}</a>
-      <a href="#about" data-nav>{{navAbout}}</a>
-      <a href="#skills" data-nav>{{navSkills}}</a>
-      <a href="#journey" data-nav>{{navJourney}}</a>
-      <a href="#certificates" data-nav>{{navCerts}}</a>
-      <a href="#contact" data-nav>{{navContact}}</a>
+  <a href="#projects" data-nav>{{navProjects}}</a>
+  <a href="#about" data-nav>{{navAbout}}</a>
+  <a href="#skills" data-nav>{{navSkills}}</a>
+  <a href="#journey" data-nav>{{navJourney}}</a>
+  <a href="#certificates" data-nav>{{navCerts}}</a>
+  <a href="#contact" data-nav>{{navContact}}</a>
 </nav>
 
 <main id="main">
 
+  <!-- ============ HERO ============ -->
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Yağız<br>Koryürek</h1>
-        <p class="hero-role">{{roleDev}}, {{roleStudent}}</p>
-        <p class="hero-tagline">{{heroTagline}}</p>
-        <div class="hero-actions">
-          <a href="#gapnaut" class="btn btn-primary">{{heroGapnaut}}</a>
-          <a href="#contact" class="btn btn-ghost">{{getInTouch}}</a>
-        </div>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-frame" aria-hidden="true">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+    </div>
+    <div class="hud" aria-hidden="true">
+      <span>VIEWPORT // LEVEL_01</span>
+      <span class="hud-line" id="hudCoords">X 0.000 · Y 0.000</span>
+      <span>BUILD v0.2.0</span>
+    </div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+      <p class="hero-eyebrow reveal is-in">hello_world.py</p>
+      <h1 class="reveal is-in reveal-delay-1">Yağız<br>Koryürek</h1>
+      <p class="hero-title reveal is-in reveal-delay-2">
+        <span>{{roleDev}}</span><span class="dot">·</span>
+        <span>{{roleStudent}}</span>
+      </p>
+      <p class="hero-tagline reveal is-in reveal-delay-3">{{heroTagline}}</p>
+      <div class="hero-actions reveal is-in reveal-delay-3">
+        <a href="#projects" class="btn btn-primary" data-nav>
+          {{viewProjects}}
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost" data-nav>
+          {{getInTouch}}
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
       </div>
-      <figure class="hero-media">
+      </div>
+      <figure class="hero-media reveal is-in">
         <div class="hero-shots">
           <img src="/gapnaut-home-360.webp" srcset="/gapnaut-home-360.webp 360w, /gapnaut-home-720.webp 720w" sizes="(min-width: 1180px) 178px, (min-width: 981px) 15vw, (min-width: 600px) 168px, 30vw" width="720" height="1565" alt="{{gnAlt1}}" decoding="async">
           <img src="/gapnaut-flight-360.webp" srcset="/gapnaut-flight-360.webp 360w, /gapnaut-flight-720.webp 720w" sizes="(min-width: 1180px) 178px, (min-width: 981px) 15vw, (min-width: 600px) 168px, 30vw" width="720" height="1565" alt="{{gnAlt2}}" decoding="async" fetchpriority="high">
@@ -97,15 +124,23 @@
         <figcaption><strong>Gapnaut</strong>: {{gnStatus}}. {{heroShotNote}}</figcaption>
       </figure>
     </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span>{{scroll}}</span>
+      <span class="line"></span>
+    </div>
   </section>
 
+  <!-- ============ PROJECTS ============ -->
   <section id="projects">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <p class="eyebrow"># projects</p>
         <h2>{{projectsTitle}}</h2>
         <p>{{projectsIntro}}</p>
       </div>
-      <div class="filter-bar" id="filterBar" role="group" aria-label="{{filterLabel}}">
+
+      <div class="filter-bar reveal" id="filterBar" role="group" aria-label="{{filterLabel}}">
         <button class="filter-btn is-active" data-filter="all" type="button" aria-pressed="true">{{filterAll}}</button>
         <button class="filter-btn" data-filter="game" type="button" aria-pressed="false">{{filterGame}}</button>
         <button class="filter-btn" data-filter="web" type="button" aria-pressed="false">{{filterWeb}}</button>
@@ -115,223 +150,529 @@
 
       <!-- To add a project, copy one <article> block below (and update the count in build.js). -->
       <div class="project-grid" id="projectGrid">
-        <article class="card-gapnaut" id="gapnaut" data-category="game">
-          <div class="gn-video">
-            <video controls preload="none" playsinline width="540" height="1174" poster="/gapnaut-poster.webp" aria-label="{{gnVideoLabel}}">
-              <source src="/gapnaut-gameplay.mp4" type="video/mp4">
-              <a href="/gapnaut-gameplay.mp4">{{gnVideoFallback}}</a>
-            </video>
-            <p class="note">{{gnCaption}}</p>
-          </div>
-          <div class="gn-body">
-            <p class="status status-main">{{gnTag}}</p>
-            <h3>Gapnaut</h3>
-            <p class="gn-kicker">{{gnKicker}}</p>
-            <p class="gn-text">{{gnText}}</p>
-            <dl class="gn-facts">
-              <div><dt>{{status}}</dt><dd>{{gnStatus}}</dd></div>
-              <div><dt>{{version}}</dt><dd>0.7.2, TestFlight</dd></div>
-              <div><dt>{{engine}}</dt><dd>Godot 4.7.2</dd></div>
-            </dl>
-            <ul class="gn-features">
-              <li>{{gnJokers}}</li>
-              <li>{{gnWorlds}}</li>
-              <li>{{gnShop}}</li>
-              <li>{{gnHand}}</li>
-              <li>{{gnMotion}}</li>
-              <li>{{gnOffline}}</li>
-            </ul>
-            <h4>{{gnFairTitle}}</h4>
-            <dl class="gn-rules">
+<article class="card-featured card-gapnaut reveal" id="gapnaut" data-category="game">
+<div class="gn-video">
+<video controls preload="none" playsinline width="540" height="1174" poster="/gapnaut-poster.webp" aria-label="{{gnVideoLabel}}">
+<source src="/gapnaut-gameplay.mp4" type="video/mp4">
+<a href="/gapnaut-gameplay.mp4">{{gnVideoFallback}}</a>
+</video>
+<p class="gn-caption">{{gnCaption}}</p>
+</div>
+<div class="card-featured-body">
+<span class="card-tag">{{gnTag}}</span>
+<h3>Gapnaut</h3>
+<p class="card-kicker">{{gnKicker}}</p>
+<div class="meta-row">
+<span class="meta-badge"><span class="meta-badge-label">{{version}}</span><span class="meta-badge-value">0.7.2 · TestFlight</span></span>
+<span class="meta-badge"><span class="meta-badge-label">{{engine}}</span><span class="meta-badge-value">Godot 4.7.2</span></span>
+<span class="meta-badge is-active"><span class="meta-badge-label">{{status}}</span><span class="meta-badge-value">{{gnStatus}}</span></span>
+</div>
+<p>{{gnText}}</p>
+<ul class="gn-features">
+<li>{{gnJokers}}</li>
+<li>{{gnWorlds}}</li>
+<li>{{gnShop}}</li>
+<li>{{gnHand}}</li>
+<li>{{gnMotion}}</li>
+<li>{{gnOffline}}</li>
+</ul>
+<h4>{{gnFairTitle}}</h4>
+<dl class="gn-rules">
               <div><dt>{{gnRule1T}}</dt><dd>{{gnRule1}}</dd></div>
               <div><dt>{{gnRule2T}}</dt><dd>{{gnRule2}}</dd></div>
               <div><dt>{{gnRule3T}}</dt><dd>{{gnRule3}}</dd></div>
             </dl>
-            <p class="note">{{gnFairNote}}</p>
-          </div>
-        </article>
-
-        <article class="card-project" data-category="game">
-          <div class="card-media"><img src="/dark-survivor.webp" width="1280" height="720" alt="{{dsAlt}}" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <p class="status">{{dsPill}}</p>
-            <h3>Dark Survivor</h3>
-            <p class="card-desc"><strong>{{dsKicker}}.</strong> {{dsText}}</p>
-            <p class="tech">Godot, GDScript</p>
-            <p class="note card-foot">{{dsNote}}</p>
-          </div>
-        </article>
-
-        <article class="card-project" data-category="web">
-          <div class="card-media"><img src="/nexona-1024.webp" srcset="/nexona-1024.webp 1024w, /nexona-2048.webp 2048w" sizes="(min-width: 781px) 560px, 100vw" width="2048" height="1253" alt="{{nexonaAlt}}" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <p class="status status-live">{{active}}</p>
-            <h3>Nexona</h3>
-            <p class="card-desc">{{nexonaText}}</p>
-            <p class="tech">Next.js 15, React 19, TypeScript, Tailwind CSS, Supabase, Gemini</p>
-            <div class="card-foot project-actions">
-              <a class="card-link" href="https://nexona-nine.vercel.app" target="_blank" rel="noopener noreferrer">{{liveApp}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
-              <a class="card-link" href="https://github.com/yagizkoryurek/nexona" target="_blank" rel="noopener noreferrer">{{viewGithub}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card-project card-row" data-category="tool">
-          <div class="card-body">
-            <p class="status">{{mlPill}}</p>
-            <h3>MediaLint Forge</h3>
-            <p class="card-desc">{{mlText}}</p>
-            <p class="tech">TypeScript, ffmpeg.wasm, Vitest, Playwright</p>
-            <div class="project-actions">
-              <a class="card-link" href="https://github.com/yagizkoryurek/medialint-forge" target="_blank" rel="noopener noreferrer">{{viewGithub}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card-project card-row has-thumb" data-category="game">
-          <div class="card-media"><img src="/gameplay-960.webp" srcset="/gameplay-960.webp 960w, /gameplay-1920.webp 1920w" sizes="(min-width: 641px) 320px, 100vw" width="2560" height="1600" alt="{{vsAlt}}" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <p class="status">{{vsPill}}</p>
-            <h3>Vampire Survivors Clone</h3>
-            <p class="card-desc">{{vsText}}</p>
-            <p class="tech">Python, Pygame</p>
-            <div class="project-actions">
-              <a class="card-link" href="https://github.com/yagizkoryurek/Vampire_Survivors-clone/releases/latest" target="_blank" rel="noopener noreferrer">{{vsDownload}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
-              <a class="card-link" href="https://github.com/yagizkoryurek/Vampire_Survivors-clone" target="_blank" rel="noopener noreferrer">{{viewGithub}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
-              <a class="card-link" href="https://youtube.com/@yagizkoryurek" target="_blank" rel="noopener noreferrer">{{vsWatch}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
-            </div>
-          </div>
-        </article>
+<p class="gn-note">{{gnFairNote}}</p>
+</div>
+</article>
+<article class="card-project reveal" data-category="game">
+<div class="project-card-media"><img src="/dark-survivor.webp" width="1280" height="720" alt="{{dsAlt}}" loading="lazy" decoding="async"></div>
+<div class="card-project-top">
+<div class="cat-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 11l3 3L22 4"/>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+</svg>
+</div>
+<span class="status-pill ">{{dsPill}}</span>
+</div>
+<h3>Dark Survivor</h3>
+<p class="card-kicker">{{dsKicker}}</p>
+<p class="card-desc">{{dsText}}</p>
+<div class="chip-row">
+<span class="chip">Godot</span>
+<span class="chip">GDScript</span>
+</div>
+<div class="project-actions">
+<span class="card-note">{{dsNote}}</span>
+</div>
+</article>
+<article class="card-project reveal" data-category="web">
+<div class="project-card-media">
+<img src="/nexona-1024.webp" srcset="/nexona-1024.webp 1024w, /nexona-2048.webp 2048w" sizes="(min-width: 781px) 560px, 100vw" width="2048" height="1253" alt="{{nexonaAlt}}" loading="lazy" decoding="async">
+</div>
+<div class="card-project-top">
+<div class="cat-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 11l3 3L22 4"/>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+</svg>
+</div>
+<span class="status-pill status-active">{{active}}</span>
+</div>
+<h3>Nexona</h3>
+<p class="card-kicker">{{nexonaKicker}}</p>
+<p class="card-desc">{{nexonaText}}</p>
+<div class="chip-row">
+<span class="chip">Next.js 15</span>
+<span class="chip">React 19</span>
+<span class="chip">TypeScript</span>
+<span class="chip">Tailwind CSS</span>
+<span class="chip">Supabase</span>
+<span class="chip">Gemini</span>
+</div>
+<div class="project-actions">
+<a class="card-link" href="https://nexona-nine.vercel.app" target="_blank" rel="noopener noreferrer">{{liveApp}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</a>
+<a class="card-link" href="https://github.com/yagizkoryurek/nexona" target="_blank" rel="noopener noreferrer">{{viewGithub}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</a>
+</div>
+</article>
+<article class="card-project reveal" data-category="tool">
+<div class="project-card-media media-flow" aria-hidden="true"><span>Drop → Analyze → Report<br>→ Fix → Verify → Download</span></div>
+<div class="card-project-top">
+<div class="cat-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 11l3 3L22 4"/>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+</svg>
+</div>
+<span class="status-pill ">{{mlPill}}</span>
+</div>
+<h3>MediaLint Forge</h3>
+<p class="card-kicker">{{mlKicker}}</p>
+<p class="card-desc">{{mlText}}</p>
+<div class="chip-row">
+<span class="chip">TypeScript</span>
+<span class="chip">ffmpeg.wasm</span>
+<span class="chip">Vitest</span>
+<span class="chip">Playwright</span>
+</div>
+<div class="project-actions">
+<a class="card-link" href="https://github.com/yagizkoryurek/medialint-forge" target="_blank" rel="noopener noreferrer">{{viewGithub}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</a>
+</div>
+</article>
+<article class="card-project reveal" data-category="game">
+<div class="project-card-media"><img src="/gameplay-1920.webp" srcset="/gameplay-960.webp 960w, /gameplay-1920.webp 1920w, /gameplay-2560.webp 2560w" sizes="(min-width: 641px) 550px, 100vw" width="2560" height="1600" alt="{{vsAlt}}" loading="lazy" decoding="async"></div>
+<div class="card-project-top">
+<div class="cat-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 11l3 3L22 4"/>
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+</svg>
+</div>
+<span class="status-pill ">{{vsPill}}</span>
+</div>
+<h3>Vampire Survivors Clone</h3>
+<p class="card-kicker">{{vsKicker}}</p>
+<p class="card-desc">{{vsText}}</p>
+<div class="chip-row">
+<span class="chip">Python</span>
+<span class="chip">Pygame</span>
+<span class="chip">{{campaignMode}}</span>
+<span class="chip">{{bossFights}}</span>
+</div>
+<div class="project-actions">
+<a class="card-link" href="https://github.com/yagizkoryurek/Vampire_Survivors-clone/releases/latest" target="_blank" rel="noopener noreferrer">{{vsDownload}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</a>
+<a class="card-link" href="https://github.com/yagizkoryurek/Vampire_Survivors-clone" target="_blank" rel="noopener noreferrer">{{viewGithub}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</a>
+<a class="card-link" href="https://youtube.com/@yagizkoryurek" target="_blank" rel="noopener noreferrer">{{vsWatch}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</a>
+</div>
+</article>
       </div>
     </div>
   </section>
 
+  <!-- ============ ABOUT ============ -->
   <section id="about">
-    <div class="wrap split">
-      <h2>{{aboutTitle}}</h2>
-      <div>
-        <div class="about-bio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># about_me</p>
+        <h2>{{aboutTitle}}</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-bio reveal">
           <p>{{aboutP1}}</p>
           <p>{{aboutP2}}</p>
+
+          <ul class="meta-list">
+            <li><span>{{metaRole}}</span><span>{{metaRoleValue}}</span></li>
+            <li><span>{{metaFocus}}</span><span>{{gameDev}}</span></li>
+            <li><span>{{metaStack}}</span><span>Godot · TypeScript · Python</span></li>
+            <li><span>{{metaBased}}</span><span>{{country}}</span></li>
+            <li><span>{{status}}</span><span>{{metaStatusValue}}</span></li>
+          </ul>
+
+          <div class="toolkit">
+            <p class="toolkit-label">{{exploring}}</p>
+            <div class="pill-row">
+              <span class="pill">{{gameDesign}}</span>
+              <span class="pill">{{uiux}}</span>
+              <span class="pill">{{ai}}</span>
+              <span class="pill">{{softEng}}</span>
+            </div>
+          </div>
         </div>
-        <dl class="meta-list">
-          <div><dt>{{metaRole}}</dt><dd>{{metaRoleValue}}</dd></div>
-          <div><dt>{{metaFocus}}</dt><dd>{{gameDev}}</dd></div>
-          <div><dt>{{metaBased}}</dt><dd>{{country}}</dd></div>
-          <div><dt>{{exploring}}</dt><dd>{{exploringValue}}</dd></div>
-        </dl>
+
+        <div class="hud-panel reveal reveal-delay-2">
+          <div class="hud-panel-head">
+            <span># snapshot.py</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+
+          <div class="used-row"><span class="used-name">Gapnaut</span><span class="used-in">Godot · GDScript</span></div>
+          <div class="used-row"><span class="used-name">Nexona</span><span class="used-in">TypeScript · Next.js</span></div>
+          <div class="used-row"><span class="used-name">MediaLint Forge</span><span class="used-in">TypeScript · ffmpeg.wasm</span></div>
+
+          <a href="#skills" class="about-link" data-nav>
+            {{fullMatrix}}
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </a>
+
+          <div class="hud-panel-footer">
+            <span class="status-dot">{{online}}</span>
+            <span>{{selfAssessed}}</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ SKILLS ============ -->
   <section id="skills">
-    <div class="wrap split">
-      <div class="section-head">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># skills.py</p>
         <h2>{{skillsTitle}}</h2>
         <p>{{skillsIntro}}</p>
       </div>
-      <div>
-        <div class="skill-group">
-          <h3>{{skillsGames}}</h3>
-          <dl>
-            <div class="used-row"><dt>Godot, GDScript</dt><dd>Gapnaut, Dark Survivor</dd></div>
-            <div class="used-row"><dt>Python, Pygame</dt><dd>Vampire Survivors Clone</dd></div>
-          </dl>
+
+      <div class="skills-groups">
+
+        <div class="hud-panel reveal">
+          <div class="hud-panel-head">
+            <span>games</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="used-row"><span class="used-name">Godot · GDScript</span><span class="used-in">Gapnaut, Dark Survivor</span></div>
+          <div class="used-row"><span class="used-name">Python · Pygame</span><span class="used-in">Vampire Survivors Clone</span></div>
         </div>
-        <div class="skill-group">
-          <h3>{{skillsWeb}}</h3>
-          <dl>
-            <div class="used-row"><dt>TypeScript</dt><dd>Nexona, MediaLint Forge</dd></div>
-            <div class="used-row"><dt>Next.js, React</dt><dd>Nexona</dd></div>
-            <div class="used-row"><dt>Tailwind CSS</dt><dd>Nexona</dd></div>
-            <div class="used-row"><dt>Supabase</dt><dd>Nexona</dd></div>
-            <div class="used-row"><dt>Gemini API</dt><dd>Nexona</dd></div>
-          </dl>
+
+        <div class="hud-panel reveal reveal-delay-1">
+          <div class="hud-panel-head">
+            <span>web</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="used-row"><span class="used-name">TypeScript</span><span class="used-in">Nexona, MediaLint Forge</span></div>
+          <div class="used-row"><span class="used-name">Next.js · React</span><span class="used-in">Nexona</span></div>
+          <div class="used-row"><span class="used-name">Tailwind CSS</span><span class="used-in">Nexona</span></div>
+          <div class="used-row"><span class="used-name">Supabase</span><span class="used-in">Nexona</span></div>
+          <div class="used-row"><span class="used-name">Gemini API</span><span class="used-in">Nexona</span></div>
         </div>
-        <div class="skill-group">
-          <h3>{{skillsTest}}</h3>
-          <dl>
-            <div class="used-row"><dt>Vitest, Playwright</dt><dd>MediaLint Forge</dd></div>
-            <div class="used-row"><dt>ffmpeg.wasm</dt><dd>MediaLint Forge</dd></div>
-          </dl>
+
+        <div class="hud-panel reveal reveal-delay-2">
+          <div class="hud-panel-head">
+            <span>testing_&amp;_media</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="used-row"><span class="used-name">Vitest · Playwright</span><span class="used-in">MediaLint Forge</span></div>
+          <div class="used-row"><span class="used-name">ffmpeg.wasm</span><span class="used-in">MediaLint Forge</span></div>
         </div>
-        <div class="skill-group">
-          <h3>{{skillsVcs}}</h3>
-          <dl>
-            <div class="used-row"><dt>Git, GitHub</dt><dd>{{allProjects}}</dd></div>
-            <div class="used-row"><dt>GitHub Actions</dt><dd>MediaLint Forge, Vampire Survivors Clone</dd></div>
-          </dl>
+
+        <div class="hud-panel reveal reveal-delay-3">
+          <div class="hud-panel-head">
+            <span>version_control</span>
+            <span class="dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="used-row"><span class="used-name">Git · GitHub</span><span class="used-in">{{allProjects}}</span></div>
+          <div class="used-row"><span class="used-name">GitHub Actions</span><span class="used-in">MediaLint Forge, Vampire Survivors Clone</span></div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <section id="journey">
-    <div class="wrap split">
-      <div class="section-head">
+  <!-- ============ JOURNEY / BUILD LOG ============ -->
+  <section id="journey" class="is-compact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># changelog · Vampire Survivors Clone</p>
         <h2>{{journeyTitle}}</h2>
         <p>{{journeyIntro}}</p>
       </div>
-      <ol class="journey-log">
-        <li class="journey-entry">
-          <p class="journey-when"><span class="journey-version">v2.6.1</span> <span>{{octLatest}}</span></p>
-          <div><h3>{{j5Title}}</h3><p>{{j5Text}}</p></div>
-        </li>
-        <li class="journey-entry">
-          <p class="journey-when"><span class="journey-version">v2.4</span> <span>{{july}}</span></p>
-          <div><h3>{{j4Title}}</h3><p>{{j4Text}}</p></div>
-        </li>
-        <li class="journey-entry">
-          <p class="journey-when"><span class="journey-version">v2.3</span> <span>{{june}}</span></p>
-          <div><h3>{{j3Title}}</h3><p>{{j3Text}}</p></div>
-        </li>
-        <li class="journey-entry">
-          <p class="journey-when"><span class="journey-version">v2.1</span> <span>{{june}}</span></p>
-          <div><h3>{{j2Title}}</h3><p>{{j2Text}}</p></div>
-        </li>
-        <li class="journey-entry">
-          <p class="journey-when"><span class="journey-version">v1.0</span> <span>{{may}}</span></p>
-          <div><h3>{{j1Title}}</h3><p>{{j1Text}}</p></div>
-        </li>
-      </ol>
+
+      <div class="journey-log reveal" id="journeyLog">
+        <div class="journey-fill" id="journeyFill"></div>
+
+        <div class="journey-entry">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v1.0</span>
+            <span class="journey-status">{{may}}</span>
+          </div>
+          <h3>{{j1Title}}</h3>
+          <p>{{j1Text}}</p>
+        </div>
+
+        <div class="journey-entry">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v2.1</span>
+            <span class="journey-status">{{june}}</span>
+          </div>
+          <h3>{{j2Title}}</h3>
+          <p>{{j2Text}}</p>
+        </div>
+
+        <div class="journey-entry">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v2.3</span>
+            <span class="journey-status">{{june}}</span>
+          </div>
+          <h3>{{j3Title}}</h3>
+          <p>{{j3Text}}</p>
+        </div>
+
+        <div class="journey-entry">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v2.4</span>
+            <span class="journey-status">{{july}}</span>
+          </div>
+          <h3>{{j4Title}}</h3>
+          <p>{{j4Text}}</p>
+        </div>
+
+        <div class="journey-entry is-current">
+          <span class="journey-node"></span>
+          <div class="journey-top">
+            <span class="journey-version">v2.6.1</span>
+            <span class="journey-status">{{octLatest}}</span>
+          </div>
+          <h3>{{j5Title}}</h3>
+          <p>{{j5Text}}</p>
+        </div>
+
+      </div>
     </div>
   </section>
 
+  <!-- ============ CERTIFICATES ============ -->
   <section id="certificates">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <p class="eyebrow"># training</p>
         <h2>{{certTitle}}</h2>
         <p>{{certIntro}}</p>
       </div>
-      <!-- To add a badge, copy one <li> into its group. -->
-      <div class="badge-groups">
-        <div>
-          <h3 class="cert-group">GitHub Copilot</h3>
-          <ul class="badge-list">
-            <li><a class="cert-card" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/9AZD2TSU?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer"><h4 lang="en">Introduction to GitHub Copilot</h4><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></li>
-            <li><a class="cert-card" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/XPKCDXDY?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer"><h4 lang="en">Using GitHub Copilot with Python</h4><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></li>
-            <li><a class="cert-card" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/QL6XUWUE?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer"><h4 lang="en">Building applications with GitHub Copilot agent mode</h4><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></li>
-            <li><a class="cert-card" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/ZJS8SZP2?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer"><h4 lang="en">Responsible AI with GitHub Copilot</h4><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="cert-group">{{groupGit}}</h3>
-          <ul class="badge-list">
-            <li><a class="cert-card" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/P69RCWU4?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer"><h4 lang="en">Introduction to Git</h4><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></li>
-            <li><a class="cert-card" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/8VQ5QKLW?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer"><h4 lang="en">Introduction to GitHub</h4><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></li>
-            <li><a class="cert-card" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/FE469QGX?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer"><h4 lang="en">Introduction to GitHub Actions</h4><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></li>
-          </ul>
-        </div>
+
+      <div id="certGrid" class="reveal">
+        <!-- To add a badge, copy one card into its group. -->
+<h3 class="cert-group">GitHub Copilot</h3>
+<div class="cert-grid">
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/9AZD2TSU?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.3 8.3 0 0 1-3.8-.9L3 21l1.9-5.7a8.3 8.3 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.5 3a8.4 8.4 0 0 1 8.5 8.5z"/>
+<circle cx="9" cy="12" r="1" fill="currentColor" stroke="none"/>
+<circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h4 lang="en">Introduction to GitHub Copilot</h4>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/XPKCDXDY?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h4 lang="en">Using GitHub Copilot with Python</h4>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/QL6XUWUE?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z"/>
+<path d="M19 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h4 lang="en">Building applications with GitHub Copilot agent mode</h4>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/ZJS8SZP2?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2.5l7.5 3.5v5.3c0 5-3.2 8.7-7.5 10.2-4.3-1.5-7.5-5.2-7.5-10.2V6l7.5-3.5z"/>
+<path d="M9 12l2 2 4-4"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h4 lang="en">Responsible AI with GitHub Copilot</h4>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+</div>
+<h3 class="cert-group">{{groupGit}}</h3>
+<div class="cert-grid">
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/P69RCWU4?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="6" cy="6" r="2.1"/>
+<circle cx="6" cy="18" r="2.1"/>
+<circle cx="18" cy="12" r="2.1"/>
+<path d="M6 8.1V15.9M6 12h6a4 4 0 0 0 4-4"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h4 lang="en">Introduction to Git</h4>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/8VQ5QKLW?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="5" r="2.1"/>
+<circle cx="5" cy="19" r="2.1"/>
+<circle cx="19" cy="19" r="2.1"/>
+<path d="M12 7.1v3.4M12 10.5L6.4 17M12 10.5L17.6 17"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h4 lang="en">Introduction to GitHub</h4>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+<a class="cert-card reveal" href="https://learn.microsoft.com/api/achievements/share/en-us/YazKoryrek-5149/FE469QGX?sharingId=B06644941BC1F4BB" target="_blank" rel="noopener noreferrer">
+<div class="cert-visual">
+<span class="cert-org-pill">Microsoft Learn</span>
+<div class="cert-icon">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="6" cy="6" r="2.4"/>
+<circle cx="6" cy="18" r="2.4"/>
+<circle cx="18" cy="12" r="2.4"/>
+<path d="M6 8.4V15.6M8.2 7.2l7.6 3.6M8.2 16.8l7.6-3.6"/>
+</svg>
+</div>
+</div>
+<div class="cert-body">
+<h4 lang="en">Introduction to GitHub Actions</h4>
+<div class="cert-meta">
+<span class="cert-date">{{certDate}}</span>
+<span class="cert-view">{{viewCredential}}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M7 17L17 7M17 7H8M17 7V16"/>
+</svg>
+</span>
+</div>
+</div>
+</a>
+</div>
+</div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="wrap split">
-      <h2>{{contactTitle}}</h2>
-      <div>
-        <p class="contact-text">{{contactText}}</p>
-        <a href="https://github.com/yagizkoryurek" target="_blank" rel="noopener noreferrer" class="btn btn-ghost social-btn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.73.8 1.17 1.83 1.17 3.09 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>GitHub</a>
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"># contact</p>
+        <h2>{{contactTitle}}</h2>
+        <p style="margin-left:auto;margin-right:auto;">{{contactText}}</p>
+      </div>
+
+      <div class="contact-buttons reveal reveal-delay-2">
+        <a href="https://github.com/yagizkoryurek" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.73.8 1.17 1.83 1.17 3.09 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          GitHub
+        </a>
       </div>
     </div>
   </section>
