@@ -3,6 +3,11 @@
   'use strict';
   document.documentElement.classList.add('ready');
 
+  /* ---------- WEB FONTS ---------- */
+  var fonts = document.getElementById('fonts');
+  var useFonts = function(){ fonts.media = 'all'; };
+  if(fonts.sheet) useFonts(); else fonts.addEventListener('load', useFonts);
+
   /* ---------- NAV: scroll state ---------- */
   var nav = document.getElementById('nav');
   var onScrollNav = function(){ nav.classList.toggle('is-scrolled', window.scrollY > 10); };

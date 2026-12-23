@@ -36,7 +36,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Not render-blocking: script.js switches it on, so a slow font server cannot leave the page blank -->
+<link id="fonts" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -88,9 +90,9 @@
       </div>
       <figure class="hero-media">
         <div class="hero-shots">
-          <img src="/gapnaut-home-360.webp" srcset="/gapnaut-home-360.webp 360w, /gapnaut-home-720.webp 720w" sizes="(min-width: 981px) 190px, 30vw" width="720" height="1565" alt="{{gnAlt1}}" decoding="async">
-          <img src="/gapnaut-flight-360.webp" srcset="/gapnaut-flight-360.webp 360w, /gapnaut-flight-720.webp 720w" sizes="(min-width: 981px) 190px, 30vw" width="720" height="1565" alt="{{gnAlt2}}" decoding="async" fetchpriority="high">
-          <img src="/gapnaut-frozen-360.webp" srcset="/gapnaut-frozen-360.webp 360w, /gapnaut-frozen-720.webp 720w" sizes="(min-width: 981px) 190px, 30vw" width="720" height="1565" alt="{{gnAlt3}}" decoding="async">
+          <img src="/gapnaut-home-360.webp" srcset="/gapnaut-home-360.webp 360w, /gapnaut-home-720.webp 720w" sizes="(min-width: 1180px) 178px, (min-width: 981px) 15vw, (min-width: 600px) 168px, 30vw" width="720" height="1565" alt="{{gnAlt1}}" decoding="async">
+          <img src="/gapnaut-flight-360.webp" srcset="/gapnaut-flight-360.webp 360w, /gapnaut-flight-720.webp 720w" sizes="(min-width: 1180px) 178px, (min-width: 981px) 15vw, (min-width: 600px) 168px, 30vw" width="720" height="1565" alt="{{gnAlt2}}" decoding="async" fetchpriority="high">
+          <img src="/gapnaut-frozen-360.webp" srcset="/gapnaut-frozen-360.webp 360w, /gapnaut-frozen-720.webp 720w" sizes="(min-width: 1180px) 178px, (min-width: 981px) 15vw, (min-width: 600px) 168px, 30vw" width="720" height="1565" alt="{{gnAlt3}}" decoding="async">
         </div>
         <figcaption><strong>Gapnaut</strong>: {{gnStatus}}. {{heroShotNote}}</figcaption>
       </figure>
