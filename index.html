@@ -368,6 +368,12 @@ section{ position:relative; padding: 130px 0; }
 @media (max-width: 980px){ .project-grid{ grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px){ .project-grid{ grid-template-columns: 1fr; } }
 
+.card-project:last-child:nth-child(2){ grid-column: 1 / -1; }
+@media (min-width: 981px){
+  .card-project:last-child:nth-child(2) .project-card-media{ aspect-ratio: 21 / 9; }
+  .card-project:last-child:nth-child(2) .project-card-media img{ object-position: top; }
+}
+
 .card-featured{
   grid-column: 1 / -1;
   display:grid; grid-template-columns: 1.05fr 1fr;
@@ -848,7 +854,7 @@ footer{
 
       <div class="about-grid">
         <div class="about-bio reveal">
-          <p>I'm a <strong>high school student</strong> and self-taught software developer based in Türkiye. Most of my time goes into building games with <strong>Python and Pygame</strong> — combat systems, progression, save files, the parts that make a game actually feel like a game.</p>
+          <p>I'm a <strong>high school student</strong> and self-taught software developer based in Türkiye. Most of my time goes into building games with <strong>Python and Pygame</strong> — combat systems, progression, quests and achievements, the parts that make a game actually feel like a game.</p>
           <p>Alongside that, I keep sharpening my skills in software engineering, UI/UX design, and artificial intelligence. I like finishing things properly: polished, playable, and worth sharing with other people who build.</p>
 
           <ul class="meta-list">
@@ -1000,7 +1006,7 @@ footer{
       <div class="section-head reveal">
         <p class="eyebrow"># changelog</p>
         <h2>Every version<br>tells a story.</h2>
-        <p>The build log of my flagship project — a roguelike survival game that's been in continuous development, one system at a time.</p>
+        <p>The release history of my flagship project, a roguelike survival game, taken from its GitHub releases.</p>
       </div>
 
       <div class="journey-log reveal" id="journeyLog">
@@ -1009,75 +1015,75 @@ footer{
         <div class="journey-entry">
           <span class="journey-node"></span>
           <div class="journey-top">
-            <span class="journey-version">v1.x</span>
-            <span class="journey-status">foundations</span>
+            <span class="journey-version">v1.0</span>
+            <span class="journey-status">May 2026</span>
           </div>
-          <h4>Core loop &amp; combat</h4>
-          <p>Base survival loop, character movement, and the first weapon systems — the skeleton everything else would grow on.</p>
+          <h4>Core loop &amp; first weapons</h4>
+          <p>The first release: the survival loop, XP and level-up upgrades, and the Whip, Orb and Aura weapons.</p>
           <div class="chip-row">
-            <span class="chip">Python</span>
-            <span class="chip">Pygame</span>
-            <span class="chip">Core Loop</span>
+              <span class="chip">Python</span>
+              <span class="chip">Pygame</span>
+              <span class="chip">Core Loop</span>
           </div>
         </div>
 
         <div class="journey-entry">
           <span class="journey-node"></span>
           <div class="journey-top">
-            <span class="journey-version">v1.x</span>
-            <span class="journey-status">expansion</span>
+            <span class="journey-version">v2.1</span>
+            <span class="journey-status">June 2026</span>
           </div>
-          <h4>Weapons, status effects &amp; targeting</h4>
-          <p>Boomerang, Lightning Staff, and Ice Wand shipped on a shared manager/projectile architecture, backed by a reusable <code>find_nearest_target()</code> utility and slow/freeze status-effect infrastructure.</p>
+          <h4>Bosses &amp; unlockable characters</h4>
+          <p>Added boss fights, gold, treasure chests, unlockable characters, and main and settings menus.</p>
           <div class="chip-row">
-            <span class="chip">Weapon Architecture</span>
-            <span class="chip">Status Effects</span>
-            <span class="chip">Targeting AI</span>
+              <span class="chip">Boss Fights</span>
+              <span class="chip">Characters</span>
+              <span class="chip">Menus</span>
           </div>
         </div>
 
         <div class="journey-entry">
           <span class="journey-node"></span>
           <div class="journey-top">
-            <span class="journey-version">v2.0</span>
-            <span class="journey-status">systems</span>
+            <span class="journey-version">v2.3</span>
+            <span class="journey-status">June 2026</span>
           </div>
-          <h4>Bosses, quests &amp; achievements</h4>
-          <p>Boss entrance animations and a dynamic HP bar, a full Quest system, and an Achievement system with toast notifications — the game started rewarding players for playing well, not just surviving.</p>
+          <h4>Campaign mode</h4>
+          <p>A 30-level campaign where finishing a level unlocks the next one.</p>
           <div class="chip-row">
-            <span class="chip">Boss AI</span>
-            <span class="chip">Quest System</span>
-            <span class="chip">Achievements</span>
+              <span class="chip">Campaign Mode</span>
+              <span class="chip">30 Levels</span>
           </div>
         </div>
 
         <div class="journey-entry">
           <span class="journey-node"></span>
           <div class="journey-top">
-            <span class="journey-version">v2.2</span>
-            <span class="journey-status">structure</span>
+            <span class="journey-version">v2.4</span>
+            <span class="journey-status">July 2026</span>
           </div>
-          <h4>Campaign mode &amp; multi-map system</h4>
-          <p>30 progressively-unlocking campaign levels, a full multi-map system with atmospheric map definitions, a decor cache, and a card-based map-select screen with localization support.</p>
+          <h4>Weapons, quests &amp; achievements</h4>
+          <p>Boomerang, Lightning Staff and Ice Wand, slow and freeze effects, elite enemies, a quest system, and achievements with on-screen notifications.</p>
           <div class="chip-row">
-            <span class="chip">Campaign Mode</span>
-            <span class="chip">Map System</span>
-            <span class="chip">Localization</span>
+              <span class="chip">Status Effects</span>
+              <span class="chip">Elite Enemies</span>
+              <span class="chip">Quests</span>
+              <span class="chip">Achievements</span>
           </div>
         </div>
 
         <div class="journey-entry is-current">
           <span class="journey-node"></span>
           <div class="journey-top">
-            <span class="journey-version">v2.4.0</span>
-            <span class="journey-status">in progress</span>
+            <span class="journey-version">v2.6.1</span>
+            <span class="journey-status">October 2026 · latest</span>
           </div>
-          <h4>Stabilization pass</h4>
-          <p>Currently hardening the HUD and map systems — strict binary-search debugging, one isolated change at a time, verified before it ships. No new features until it's solid.</p>
+          <h4>HUD &amp; audio settings</h4>
+          <p>Collapsible HUD panels (v2.5), then volume settings that are saved between sessions, new pickup and achievement sounds, and an achievement localization fix.</p>
           <div class="chip-row">
-            <span class="chip">Bug Fixing</span>
-            <span class="chip">HUD</span>
-            <span class="chip">Stability</span>
+              <span class="chip">HUD</span>
+              <span class="chip">Audio</span>
+              <span class="chip">Localization</span>
           </div>
         </div>
 
@@ -1091,7 +1097,7 @@ footer{
       <div class="section-head reveal">
         <p class="eyebrow"># projects</p>
         <h2>Selected Work</h2>
-        <p>A growing collection of games and tools, rendered from a single source of truth. Filter by category below.</p>
+        <p>Games and tools with public source code. Filter by category below.</p>
       </div>
 
       <div class="filter-bar reveal" id="filterBar" role="group" aria-label="Filter projects by category">
@@ -1215,26 +1221,26 @@ footer{
       category: 'game',
       status: 'active',
       featured: true,
-      description: 'A feature-rich Vampire Survivors-inspired game developed with Python and Pygame. Features include unlockable characters, campaign mode, achievements, elite enemies, boss fights, weapon evolution, persistent save system, optimized performance, and a modular architecture.',
-      tech: ['Python', 'Pygame', 'Campaign Mode', 'Achievements', 'Boss Fights', 'Weapon Evolution', 'Save System', 'Modular Architecture'],
+      description: 'A Vampire Survivors-inspired game developed with Python and Pygame, with unlockable characters, a 30-level campaign, quests, achievements, elite enemies and boss fights.',
+      tech: ['Python', 'Pygame', 'Campaign Mode', 'Achievements', 'Boss Fights'],
       github: 'https://github.com/yagizkoryurek/Vampire_Survivors-clone',
       media: 'gameplay.png',
       meta: [
-        { label: 'Version', value: 'v2.4.0' },
+        { label: 'Version', value: 'v2.6.1' },
         { label: 'Engine', value: 'Pygame' },
-        { label: 'Platform', value: 'Windows / macOS / Linux' },
+        { label: 'Downloads', value: 'Windows / macOS' },
         { label: 'Status', value: 'Active Development', active: true }
       ],
       highlights: [
         { icon: '⭐', label: 'Unlockable Characters' },
         { icon: '🏆', label: 'Achievement System' },
         { icon: '👾', label: 'Elite & Boss Enemies' },
-        { icon: '💾', label: 'Save Progress' },
-        { icon: '⚡', label: 'Optimized Performance' },
-        { icon: '🧩', label: 'Modular Architecture' }
+        { icon: '🗺️', label: '30 Campaign Levels' },
+        { icon: '📜', label: 'Quest System' },
+        { icon: '🔊', label: 'Saved Audio Settings' }
       ],
       links: {
-        itch: 'https://yagizkoryurek.itch.io/vampire-survivors-clone',
+        releases: 'https://github.com/yagizkoryurek/Vampire_Survivors-clone/releases/latest',
         github: 'https://github.com/yagizkoryurek/Vampire_Survivors-clone',
         video: 'https://youtube.com/@yagizkoryurek'
       }
@@ -1253,79 +1259,12 @@ footer{
         live: 'https://nexona-nine.vercel.app',
         github: 'https://github.com/yagizkoryurek/nexona'
       }
-    },
-    {
-      id: 'golge-arenasi',
-      title: 'Gölge Arenası',
-      kicker: 'Fighting Game',
-      category: 'game',
-      status: null,
-      featured: false,
-      description: 'A competitive fighting game prototype built with Python.',
-      tech: ['Python', 'Pygame'],
-      github: null
-    },
-    {
-      id: 'magic-tiles',
-      title: 'Magic Tiles',
-      kicker: 'Rhythm Game',
-      category: 'rhythm',
-      status: null,
-      featured: false,
-      description: 'A piano rhythm game inspired by Magic Tiles.',
-      tech: ['Python', 'Pygame'],
-      github: null
-    },
-    {
-      id: 'tank-duel',
-      title: 'Tank Duel',
-      kicker: 'Local Multiplayer Game',
-      category: 'game',
-      status: null,
-      featured: false,
-      description: 'A local multiplayer tank battle game.',
-      tech: ['Python', 'Pygame'],
-      github: null
-    },
-    {
-      id: 'uzayda-hayatta-kal',
-      title: 'Uzayda Hayatta Kal',
-      kicker: 'Survival Game',
-      category: 'game',
-      status: null,
-      featured: false,
-      description: 'A survival game set in space.',
-      tech: ['Python', 'Pygame'],
-      github: null
-    },
-    {
-      id: 'smart-notes',
-      title: 'Smart Notes',
-      kicker: 'Productivity App',
-      category: 'productivity',
-      status: null,
-      featured: false,
-      description: 'A modern note-taking application.',
-      tech: [],
-      github: null
-    },
-    {
-      id: 'flip-pomodoro',
-      title: 'Flip Pomodoro',
-      kicker: 'Productivity App',
-      category: 'productivity',
-      status: null,
-      featured: false,
-      description: 'A Pomodoro timer focused on productivity and clean design.',
-      tech: [],
-      github: null
     }
   ];
 
-  var CATEGORY_LABELS = { game: 'Game', rhythm: 'Rhythm Game', productivity: 'Productivity' };
+  var CATEGORY_LABELS = { game: 'Game', productivity: 'Productivity' };
   var CATEGORY_ICONS = {
     game: '<path d="M6 12h4M8 10v4M15 13h.01M17.5 11h.01"/><rect x="2" y="7" width="20" height="10" rx="5"/>',
-    rhythm: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
     productivity: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'
   };
   var STATUS_LABELS = { active: 'Active', complete: 'Complete', prototype: 'Prototype' };
@@ -1390,8 +1329,8 @@ footer{
     if(!links) return '';
     var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>';
     var btns = '';
-    if(links.itch){
-      btns += '<a class="action-btn is-primary" href="' + links.itch + '" target="_blank" rel="noopener noreferrer">🎮 Play on itch.io</a>';
+    if(links.releases){
+      btns += '<a class="action-btn is-primary" href="' + links.releases + '" target="_blank" rel="noopener noreferrer">🎮 Download from GitHub</a>';
     }
     if(links.github){
       btns += '<a class="action-btn is-ghost" href="' + links.github + '" target="_blank" rel="noopener noreferrer">📂 GitHub Repository</a>';
