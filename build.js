@@ -8,9 +8,9 @@ const crypto = require('crypto');
 const SITE_URL = 'https://yagizdev-portfolio-fwr2.vercel.app/';
 
 const LANGS = [
-  { lang: 'en', dir: '',    ogLocale: 'en_US', ogImage: 'og-image.png',
+  { lang: 'en', dir: '',    ogLocale: 'en_US', ogImage: 'og-en.png',
     other: { lang: 'tr', path: '/tr/', text: 'TR', label: 'TR — Türkçe sürüme geç' } },
-  { lang: 'tr', dir: 'tr/', ogLocale: 'tr_TR', ogImage: 'og-image.png',
+  { lang: 'tr', dir: 'tr/', ogLocale: 'tr_TR', ogImage: 'og-tr.png',
     other: { lang: 'en', path: '/', text: 'EN', label: 'EN — Switch to English' } }
 ];
 
